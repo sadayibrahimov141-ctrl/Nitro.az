@@ -1,0 +1,230 @@
+/* ==================== ƏSAS HEADER STRUKTURU ==================== */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+}
+
+/* 🌟 GÖZƏ YATIMLI PREMIUM QARANLIQ REJİM (DARK MODE) */
+.header-container.dark {
+    background-color: rgba(21, 23, 30, 0.85); /* Çox tünd gecə mavisi-qara qarışımı */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== LOGO BÖLMƏSİ ==================== */
+.logo-cont {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo {
+    width: 42px;
+    height: auto;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 0;
+    color: #1e293b; /* Light mode üçün tünd boz */
+    transition: color 0.3s ease;
+}
+
+.header-container.dark .brand-name {
+    color: #f8fafc; /* Dark mode üçün yumşaq ağ */
+}
+
+.brand-name span {
+    color: #10b981; /* Şəkildəki yaşıl Nitro rəngi */
+}
+
+/* ==================== NAVİQASİYA LİNKLƏRİ ==================== */
+.navigation-bar {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.links {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569; /* Light mode yazı rəngi */
+    position: relative;
+    padding: 8px 0;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.header-container.dark .links {
+    color: #94a3b8; /* Dark mode-da gözü yormayan solğun gümüşü */
+}
+
+.links:hover {
+    color: #10b981 !important; /* Hover olanda yaşıl rəng */
+}
+
+/* Aktiv link altındakı cizgi animasiyası */
+.links::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #10b981;
+    transition: width 0.3s ease;
+}
+
+.links:hover::after {
+    width: 100%;
+}
+
+/* ==================== AXSTARIŞ PANELİ ==================== */
+.action-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.search-box-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box-wrapper input {
+    width: 220px;
+    padding: 10px 15px 10px 42px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+    outline: none;
+    color: #1e293b;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode axtarış qutusu */
+.header-container.dark .search-box-wrapper input {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+}
+
+.search-box-wrapper input:focus {
+    width: 260px; 
+    border-color: #10b981;
+    background-color: #ffffff;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.header-container.dark .search-box-wrapper input:focus {
+    background-color: #1e222b;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.search-bar-icon {
+    position: absolute;
+    left: 15px;
+    font-size: 18px;
+    color: #64748b;
+    transition: color 0.3s ease;
+}
+
+.search-box-wrapper input:focus + .search-bar-icon {
+    color: #10b981;
+}
+
+/* ==================== İKONLAR VƏ FAVORİLƏR ==================== */
+.icons-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.like-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.like-wrapper:hover, .theme-toggle-btn:hover, .menu-icon:hover {
+    transform: scale(1.1); 
+}
+
+.like-icon {
+    font-size: 24px;
+}
+
+.favorite-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #ef4444; /* Canlı qırmızı */
+    color: white;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-container.dark .favorite-count {
+    border-color: #15171e; /* Dark mode fonu ilə birləşmə kəsiyi */
+}
+
+.sun-icon, .moon-icon, .menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    color: #475569;
+    transition: color 0.3s ease;
+}
+
+.header-container.dark .sun-icon,
+.header-container.dark .moon-icon,
+.header-container.dark .menu-icon {
+    color: #cbd5e1; /* Rejim dəyişəndə ikonların ağarması */
+}
+
+.sun-icon:hover { color: #f59e0b; } /* Günəş sarısı */
+.moon-icon:hover { color: #38bdf8; } /* Gecə mavisi */
+
+/* ==================== RESPONSIVE (MOBİL) ==================== */
+.menu-icon {
+    display: none; 
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 15px 20px;
+    }
+    .navigation-bar, .search-box-wrapper {
+        display: none; 
+    }
+    .menu-icon {
+        display: block;
+    }
+}
